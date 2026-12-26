@@ -50,7 +50,13 @@ local n=l.Heartbeat
 local o=m.LocalPlayer
 local p=o:GetMouse()
 
-local q=(gethui or function()return g.CoreGui end)()
+local q=(function()
+local ok,res=pcall(function()return gethui and gethui()end)
+if ok and res then return res end
+local ok2,cg=pcall(function()return g.CoreGui end)
+if ok2 and cg then return cg end
+return o:FindFirstChildOfClass("PlayerGui")
+end)()
 
 local r={
 Darker={
@@ -144,7 +150,14 @@ Tabs={}
 s.Info=s.Information
 s.Save=s.Default
 
-local t=workspace.CurrentCamera.ViewportSize local u=function(
+local function _getVP()
+local cam=workspace.CurrentCamera
+if cam and cam.ViewportSize and cam.ViewportSize.Y>10 then
+return cam.ViewportSize
+end
+return Vector2.new(1280,720)
+end
+local t=_getVP() local u=function(
 
 u, v, w)
 table.insert(s.Connections,u[w or"Connect"](u,v))end
@@ -547,7 +560,9 @@ return O:sub(1,#P)==P end local P=function(
 
 
 P)
-return(t.Y/450)*P end local Q=function(
+local vp=_getVP()
+local sc=math.clamp(vp.Y/450,0.75,1.35)
+return sc*P end local Q=function(
 
 
 Q)
@@ -3783,24 +3798,19 @@ end
 
 local ak=`https://raw.githubusercontent.com/{self.Information.GitHubOwner}`
 local al=`{ak}/Library/refs/heads/main/redz-V5-remake/Utils/Icons.lua`
-local am local an=function()
-
-
-return z(`{ah}/Icons.lua`,am)end
-
-
+task.spawn(function()
+local am
 local ao,ap=pcall(function()
 am=game:HttpGet(al)
 return loadstring(am)()
 end)
-
 if ao and type(ap)=="table"then
-if type(am)=="string"then
-pcall(an)
+self.Icons=ap
+if type(am)=="string"and ah then
+pcall(function() z(`{ah}/Icons.lua`,am) end)
 end
-
-return ap
 end
+end)
 
 return{}
 end)()
