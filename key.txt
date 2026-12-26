@@ -1,6 +1,0 @@
-- DTL HUB remote key list
--- Format: KEY|vv|HWID    -> permanent (HWID trong = "" la moi may)
---         KEY|24h|HWID   -> het han 24h keu tu lan dau dung
-DTL-KEY-92928282|vv|
-DTL-KEY-20268888|vv|
-DTL-KEY-24H-9999|24h|
