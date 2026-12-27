@@ -45,15 +45,45 @@ task.spawn(function()
 	end
 end)
 
+local ICON_FALLBACK = {
+	info = "rbxassetid://117194610053749",
+	discord = "rbxassetid://117194610053749",
+	server = "rbxassetid://138696307419367",
+	home = "rbxassetid://125776467998184",
+	farm = "rbxassetid://125776467998184",
+	sword = "rbxassetid://89815227241465",
+	swords = "rbxassetid://89401908547230",
+	shield = "rbxassetid://89401908547230",
+	gift = "rbxassetid://10734964600",
+	puzzle = "rbxassetid://138696307419367",
+	fish = "rbxassetid://117368273793473",
+	eye = "rbxassetid://139722329189430",
+	apple = "rbxassetid://130832753420629",
+	cherry = "rbxassetid://130832753420629",
+	compass = "rbxassetid://125776467998184",
+	["bar-chart"] = "rbxassetid://138696307419367",
+	["bar-chart-2"] = "rbxassetid://138696307419367",
+	settings = "rbxassetid://138696307419367",
+	bell = "rbxassetid://10734964600",
+	layers = "rbxassetid://138696307419367",
+	bone = "rbxassetid://89815227241465",
+	skull = "rbxassetid://89401908547230",
+	scroll = "rbxassetid://89815227241465",
+	["book-open"] = "rbxassetid://139722329189430",
+	["map-pin"] = "rbxassetid://125776467998184",
+	zap = "rbxassetid://89815227241465",
+}
+
 local function resolveIcon(icon, imgLbl)
-	if type(icon) ~= "string" or icon == "" then return "" end
+	if type(icon) ~= "string" or icon == "" then return ICON_FALLBACK.home end
 	if icon:find("rbxassetid://") or icon:find("rbxthumb://") then return icon end
 	local clean = icon:lower():gsub("^lucide%-", "")
 	if RedzLib.Icons and RedzLib.Icons[clean] then return RedzLib.Icons[clean] end
+	if RedzLib.Icons and RedzLib.Icons["lucide-" .. clean] then return RedzLib.Icons["lucide-" .. clean] end
 	if imgLbl then
 		table.insert(_iconWaiters, { key = clean, lbl = imgLbl })
 	end
-	return ""
+	return ICON_FALLBACK[clean] or ICON_FALLBACK.sword
 end
 
 local function create(cls, props, children)
