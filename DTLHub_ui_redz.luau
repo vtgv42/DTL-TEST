@@ -62,31 +62,31 @@ local r={
 Darker={
 Colors={
 Background=ColorSequence.new{
-ColorSequenceKeypoint.new(0.00,Color3.fromRGB(22,24,30)),
-ColorSequenceKeypoint.new(0.50,Color3.fromRGB(26,29,36)),
-ColorSequenceKeypoint.new(1.00,Color3.fromRGB(22,24,30))
+ColorSequenceKeypoint.new(0.00,Color3.fromRGB(25,28,35)),
+ColorSequenceKeypoint.new(0.50,Color3.fromRGB(30,33,42)),
+ColorSequenceKeypoint.new(1.00,Color3.fromRGB(25,28,35))
 },
 Primary=Color3.fromRGB(75,135,255),
 OnPrimary=Color3.fromRGB(55,105,210),
 ScrollBar=Color3.fromRGB(65,115,220),
-Stroke=Color3.fromRGB(48,53,64),
+Stroke=Color3.fromRGB(55,60,74),
 
 Error=Color3.fromRGB(255,102,102),
-Icons=Color3.fromRGB(220,225,235),
+Icons=Color3.fromRGB(225,230,240),
 
 JoinButton=Color3.fromRGB(37,128,69),
 Link=Color3.fromRGB(75,160,255),
 
 Dialog={
-Background=Color3.fromRGB(26,29,36)
+Background=Color3.fromRGB(28,31,39)
 },
 Buttons={
-Holding=Color3.fromRGB(38,42,52),
-Default=Color3.fromRGB(30,33,41)
+Holding=Color3.fromRGB(42,46,58),
+Default=Color3.fromRGB(34,38,48)
 },
 Border={
-Holding=Color3.fromRGB(70,78,94),
-Default=Color3.fromRGB(46,51,62)
+Holding=Color3.fromRGB(75,84,102),
+Default=Color3.fromRGB(52,58,72)
 },
 Text={
 Default=Color3.fromRGB(255,255,255),
@@ -561,7 +561,7 @@ return O:sub(1,#P)==P end local P=function(
 
 P)
 local vp=_getVP()
-local sc=math.clamp(vp.Y/720,0.80,1.05)
+local sc=math.clamp(vp.Y/560,0.68,1.0)
 return sc*P end local Q=function(
 
 
