@@ -23,7 +23,7 @@ local RedzLib = {
 	Save = { Theme = "Darker", UISize = UDim2.fromOffset(629, 359), TabSize = 162 },
 }
 
--- Async non-blocking Lucide icon loader
+local _iconWaiters = {}
 task.spawn(function()
 	local ok, raw = pcall(function()
 		return game:HttpGet("https://raw.githubusercontent.com/tlredz/Library/refs/heads/main/redz-V5-remake/Utils/Icons.lua")
@@ -34,16 +34,25 @@ task.spawn(function()
 			local ok2, tbl = pcall(fn)
 			if ok2 and type(tbl) == "table" then
 				RedzLib.Icons = tbl
+				for _, w in ipairs(_iconWaiters) do
+					local img = tbl[w.key]
+					if img and w.lbl and w.lbl.Parent then
+						w.lbl.Image = img
+					end
+				end
 			end
 		end
 	end
 end)
 
-local function resolveIcon(icon)
+local function resolveIcon(icon, imgLbl)
 	if type(icon) ~= "string" or icon == "" then return "" end
 	if icon:find("rbxassetid://") or icon:find("rbxthumb://") then return icon end
 	local clean = icon:lower():gsub("^lucide%-", "")
 	if RedzLib.Icons and RedzLib.Icons[clean] then return RedzLib.Icons[clean] end
+	if imgLbl then
+		table.insert(_iconWaiters, { key = clean, lbl = imgLbl })
+	end
 	return ""
 end
 
@@ -77,7 +86,9 @@ local C = {
 	ItemBG = Color3.fromRGB(48, 54, 64),
 	ItemHover = Color3.fromRGB(56, 63, 75),
 	Stroke = Color3.fromRGB(88, 98, 114),
-	Accent = Color3.fromRGB(96, 178, 238),
+	Accent = Color3.fromRGB(58, 192, 108), -- Christmas Pine Green accent
+	XmasRed = Color3.fromRGB(224, 68, 78), -- Christmas Red accent
+	XmasGreen = Color3.fromRGB(58, 192, 108),
 	TrackOff = Color3.fromRGB(69, 77, 91),
 	TextMain = Color3.fromRGB(248, 249, 252),
 	TextSub = Color3.fromRGB(205, 210, 222),
@@ -139,8 +150,69 @@ function RedzLib:MakeWindow(cfg)
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Size = UDim2.fromScale(1, 1),
 		BackgroundTransparency = 1,
+		ZIndex = 2,
 		Parent = WindowFrame,
 	})
+
+	-- Christmas Falling Snow + Top Red/Green Garland Accent (Effects layer)
+	local Effects = create("Frame", {
+		Name = "Effects",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundTransparency = 1,
+		ClipsDescendants = true,
+		ZIndex = 1,
+		Parent = WindowFrame,
+	})
+	local Garland = create("Frame", {
+		Size = UDim2.new(1, 0, 0, 2),
+		BackgroundColor3 = Color3.new(1, 1, 1),
+		BorderSizePixel = 0,
+		ZIndex = 3,
+		Parent = Effects,
+	}, {
+		create("UIGradient", {
+			Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0.0, C.XmasRed),
+				ColorSequenceKeypoint.new(0.5, Color3.fromRGB(248, 249, 252)),
+				ColorSequenceKeypoint.new(1.0, C.XmasGreen),
+			}),
+		}),
+	})
+	task.spawn(function()
+		local flakes = {}
+		for i = 1, 20 do
+			local sz = math.random(9, 15)
+			local f = create("TextLabel", {
+				Size = UDim2.fromOffset(sz, sz),
+				Position = UDim2.fromScale(math.random() * 0.96 + 0.02, math.random()),
+				BackgroundTransparency = 1,
+				Text = (i % 3 == 0) and "•" or "❄",
+				TextColor3 = Color3.fromRGB(240, 248, 255),
+				TextTransparency = 0.55 + math.random() * 0.30,
+				TextSize = sz,
+				Font = Enum.Font.Gotham,
+				ZIndex = 1,
+				Parent = Effects,
+			})
+			table.insert(flakes, { lbl = f, x = f.Position.X.Scale, y = f.Position.Y.Scale, spd = 0.06 + math.random() * 0.09, drift = (math.random() - 0.5) * 0.03 })
+		end
+		while ScreenGui.Parent do
+			local dt = task.wait(0.05)
+			if WindowFrame.Visible then
+				for _, fl in ipairs(flakes) do
+					fl.y = fl.y + fl.spd * dt
+					fl.x = fl.x + fl.drift * dt
+					if fl.y > 1.05 then
+						fl.y = -0.05
+						fl.x = math.random() * 0.96 + 0.02
+					end
+					fl.lbl.Position = UDim2.fromScale(fl.x, fl.y)
+				end
+			else
+				task.wait(0.35)
+			end
+		end
+	end)
 
 	-- Topbar (46px)
 	local Topbar = create("Frame", {
@@ -201,13 +273,13 @@ function RedzLib:MakeWindow(cfg)
 	local SubPill = create("Frame", {
 		AutomaticSize = Enum.AutomaticSize.X,
 		Size = UDim2.fromOffset(0, 18),
-		BackgroundColor3 = C.ItemBG,
-		BackgroundTransparency = 0.20,
+		BackgroundColor3 = C.XmasRed,
+		BackgroundTransparency = 0.72,
 		LayoutOrder = 2,
 		Parent = TitleRow,
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(0, 5) }),
-		create("UIStroke", { Color = C.Stroke, Thickness = 1, Transparency = 0.40 }),
+		create("UIStroke", { Color = C.XmasRed, Thickness = 1, Transparency = 0.35 }),
 		create("UIPadding", { PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6) }),
 		create("TextLabel", {
 			AutomaticSize = Enum.AutomaticSize.X,
@@ -576,10 +648,11 @@ function RedzLib:MakeWindow(cfg)
 			Position = UDim2.new(0, 10, 0.5, -9),
 			Size = UDim2.fromOffset(18, 18),
 			BackgroundTransparency = 1,
-			Image = tabIcon,
+			Image = "",
 			ImageColor3 = C.TextSub,
 			Parent = btn,
 		})
+		ico.Image = resolveIcon(tcfg.Icon or tcfg[2] or "", ico)
 
 		local lbl = create("TextLabel", {
 			Position = UDim2.fromOffset(34, 0),
@@ -1287,6 +1360,84 @@ function RedzLib:MakeWindow(cfg)
 				end
 			end)
 			return { Frame = frame }
+		end
+
+		function TabObj:AddDiscordInvite(dcfg)
+			dcfg = dcfg or {}
+			local name = dcfg.Name or dcfg.Title or "Discord"
+			local desc = dcfg.Description or dcfg.Desc or "Join our Discord server"
+			local inv = dcfg.Invite or dcfg.Link or ""
+			local logo = resolveIcon(dcfg.Logo or "")
+			local frame = create("Frame", {
+				Size = UDim2.new(1, 0, 0, 62),
+				BackgroundColor3 = C.ItemBG,
+				BackgroundTransparency = 0.35,
+				LayoutOrder = nextOrder(),
+				Parent = getContainer(),
+			}, {
+				create("UICorner", { CornerRadius = UDim.new(0, 8) }),
+				create("UIStroke", { Color = C.Stroke, Thickness = 1, Transparency = 0.65 }),
+			})
+			if logo ~= "" then
+				create("ImageLabel", {
+					Position = UDim2.fromOffset(12, 11),
+					Size = UDim2.fromOffset(40, 40),
+					BackgroundTransparency = 1,
+					Image = logo,
+					Parent = frame,
+				}, { create("UICorner", { CornerRadius = UDim.new(0, 8) }) })
+			end
+			local xOff = (logo ~= "") and 62 or 12
+			create("TextLabel", {
+				Position = UDim2.fromOffset(xOff, 11),
+				Size = UDim2.new(1, -(xOff + 86), 0, 18),
+				BackgroundTransparency = 1,
+				Text = name,
+				TextColor3 = C.TextMain,
+				TextSize = 13,
+				Font = Enum.Font.GothamBold,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextTruncate = Enum.TextTruncate.AtEnd,
+				Parent = frame,
+			})
+			create("TextLabel", {
+				Position = UDim2.fromOffset(xOff, 31),
+				Size = UDim2.new(1, -(xOff + 86), 0, 18),
+				BackgroundTransparency = 1,
+				Text = desc,
+				TextColor3 = C.TextSub,
+				TextSize = 11,
+				Font = Enum.Font.Gotham,
+				TextXAlignment = Enum.TextXAlignment.Left,
+				TextTruncate = Enum.TextTruncate.AtEnd,
+				Parent = frame,
+			})
+			local joinBtn = create("TextButton", {
+				Position = UDim2.new(1, -12, 0.5, 0),
+				AnchorPoint = Vector2.new(1, 0.5),
+				Size = UDim2.fromOffset(66, 28),
+				BackgroundColor3 = C.XmasGreen,
+				Text = "Join",
+				TextColor3 = C.TextMain,
+				TextSize = 12,
+				Font = Enum.Font.GothamBold,
+				Parent = frame,
+			}, { create("UICorner", { CornerRadius = UDim.new(0, 6) }) })
+			joinBtn.Activated:Connect(function()
+				if setclipboard and inv ~= "" then
+					pcall(setclipboard, tostring(inv))
+					joinBtn.Text = "Copied!"
+					task.delay(1.5, function() if joinBtn.Parent then joinBtn.Text = "Join" end end)
+				end
+			end)
+			return { Frame = frame }
+		end
+
+		function TabObj:GetNoSelfCall(mname)
+			local fn = self[mname]
+			return function(...)
+				return fn(self, ...)
+			end
 		end
 
 		return TabObj
