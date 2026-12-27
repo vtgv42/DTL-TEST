@@ -128,7 +128,15 @@ function RedzLib:MakeWindow(cfg)
 		Parent = ScreenGui,
 	}, {
 		create("UICorner", { CornerRadius = UDim.new(0, 12) }),
-		create("UIStroke", { Color = C.Stroke, Thickness = 1, Transparency = 0.15 }),
+		create("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 1.2, Transparency = 0.25 }, {
+			create("UIGradient", {
+				Color = ColorSequence.new({
+					ColorSequenceKeypoint.new(0.0, C.XmasRed),
+					ColorSequenceKeypoint.new(0.5, C.Stroke),
+					ColorSequenceKeypoint.new(1.0, C.XmasGreen),
+				}),
+			}),
+		}),
 	})
 
 	-- Responsive UIScale for mobile & small screens
@@ -160,38 +168,39 @@ function RedzLib:MakeWindow(cfg)
 		Size = UDim2.fromScale(1, 1),
 		BackgroundTransparency = 1,
 		ClipsDescendants = true,
-		ZIndex = 1,
+		ZIndex = 4,
 		Parent = WindowFrame,
 	})
 	local Garland = create("Frame", {
 		Size = UDim2.new(1, 0, 0, 2),
 		BackgroundColor3 = Color3.new(1, 1, 1),
 		BorderSizePixel = 0,
-		ZIndex = 3,
+		ZIndex = 5,
 		Parent = Effects,
 	}, {
 		create("UIGradient", {
 			Color = ColorSequence.new({
 				ColorSequenceKeypoint.new(0.0, C.XmasRed),
-				ColorSequenceKeypoint.new(0.5, Color3.fromRGB(248, 249, 252)),
-				ColorSequenceKeypoint.new(1.0, C.XmasGreen),
+				ColorSequenceKeypoint.new(0.33, C.XmasGreen),
+				ColorSequenceKeypoint.new(0.66, Color3.fromRGB(248, 249, 252)),
+				ColorSequenceKeypoint.new(1.0, C.XmasRed),
 			}),
 		}),
 	})
 	task.spawn(function()
 		local flakes = {}
-		for i = 1, 20 do
-			local sz = math.random(9, 15)
+		for i = 1, 24 do
+			local sz = math.random(10, 16)
 			local f = create("TextLabel", {
 				Size = UDim2.fromOffset(sz, sz),
 				Position = UDim2.fromScale(math.random() * 0.96 + 0.02, math.random()),
 				BackgroundTransparency = 1,
 				Text = (i % 3 == 0) and "•" or "❄",
-				TextColor3 = Color3.fromRGB(240, 248, 255),
-				TextTransparency = 0.55 + math.random() * 0.30,
+				TextColor3 = Color3.fromRGB(235, 245, 255),
+				TextTransparency = 0.40 + math.random() * 0.30,
 				TextSize = sz,
 				Font = Enum.Font.Gotham,
-				ZIndex = 1,
+				ZIndex = 4,
 				Parent = Effects,
 			})
 			table.insert(flakes, { lbl = f, x = f.Position.X.Scale, y = f.Position.Y.Scale, spd = 0.06 + math.random() * 0.09, drift = (math.random() - 0.5) * 0.03 })
