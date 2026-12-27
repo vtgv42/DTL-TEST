@@ -884,7 +884,7 @@ end local al=function(
 
 al, am, an)
 local ao=E("TextButton","Button",an,{
-Size=UDim2.new(1,0,0,24),
+Size=UDim2.new(1,0,0,28),
 AutoButtonColor=false,
 Text="",
 Elements={
@@ -898,7 +898,7 @@ E("TextLabel","Title",{
 BackgroundTransparency=1,
 Font=Enum.Font.GothamMedium,
 Text=am.Title,
-TextSize=10,
+TextSize=11,
 TextXAlignment=Enum.TextXAlignment.Left,
 TextTransparency=(FirstTab and 0.3)or 0,
 TextTruncate=Enum.TextTruncate.AtEnd,
@@ -941,17 +941,17 @@ Padding={
 PaddingLeft=UDim.new(0,10),
 PaddingRight=UDim.new(0,10),
 PaddingTop=UDim.new(0,10),
-PaddingBottom=UDim.new(0,10)
+PaddingBottom=UDim.new(0,26)
 },
 ListLayout={
-Padding=UDim.new(0,5)
+Padding=UDim.new(0,6)
 }
 }
 })
 
 local ar=E("ImageLabel",ao,{
-Position=UDim2.new(0,8,0.5),
-Size=UDim2.new(0,13,0,13),
+Position=UDim2.new(0,9,0.5),
+Size=UDim2.new(0,15,0,15),
 AnchorPoint=Vector2.new(0,0.5),
 BackgroundTransparency=1,
 ImageTransparency=0.3,
@@ -962,8 +962,8 @@ Image=am.Icon or""
 local as=string.sub(ar.Image,1,13)=="rbxassetid://"
 local at=ao.Title
 ar.Visible=as
-at.Size=UDim2.new(1,as and-25 or-15,1)
-at.Position=UDim2.fromOffset(as and 25 or 15)end
+at.Size=UDim2.new(1,as and-30 or-15,1)
+at.Position=UDim2.fromOffset(as and 29 or 14)end
 
 
 u(ar:GetPropertyChangedSignal"Image",as)
@@ -3560,10 +3560,10 @@ Padding={
 PaddingLeft=UDim.new(0,10),
 PaddingRight=UDim.new(0,10),
 PaddingTop=UDim.new(0,10),
-PaddingBottom=UDim.new(0,10)
+PaddingBottom=UDim.new(0,26)
 },
 ListLayout={
-Padding=UDim.new(0,5)
+Padding=UDim.new(0,6)
 }
 }
 })
@@ -3869,7 +3869,7 @@ local al=E("Folder","Components",ak)
 local am=E("Folder","Dropdowns",I)
 
 local an=E("Frame","TopBar",al,{
-Size=UDim2.new(1,0,0,28),
+Size=UDim2.new(1,0,0,32),
 BackgroundTransparency=1
 })
 
@@ -3887,18 +3887,34 @@ Font="Font.Bold"
 },
 Childs={
 E("TextLabel","SubTitle",{
-Size=UDim2.fromScale(0,1),
-AutomaticSize="X",
-AnchorPoint=Vector2.new(0,1),
-Position=UDim2.new(1,5,0.9),
+Size=UDim2.fromOffset(0,15),
+AutomaticSize=Enum.AutomaticSize.X,
+AnchorPoint=Vector2.new(0,0.5),
+Position=UDim2.new(1,6,0.5,0),
 Text=ae.SubTitle,
-BackgroundTransparency=1,
-TextXAlignment="Left",
-TextYAlignment="Bottom",
-TextSize=8,
+BackgroundTransparency=0.35,
+TextXAlignment=Enum.TextXAlignment.Center,
+TextYAlignment=Enum.TextYAlignment.Center,
+TextSize=9,
+Elements={
+Corner=UDim.new(0,4),
+Stroke={
+Transparency=0.35,
 ThemeTag={
+Color="Colors.Stroke"
+}
+},
+Padding={
+PaddingLeft=UDim.new(0,5),
+PaddingRight=UDim.new(0,5),
+PaddingTop=UDim.new(0,0),
+PaddingBottom=UDim.new(0,0)
+}
+},
+ThemeTag={
+BackgroundColor3="Colors.Buttons.Default",
 TextColor3="Colors.Text.Dark",
-Font="Font.Normal"
+Font="Font.Medium"
 }
 })
 }
@@ -3906,6 +3922,54 @@ Font="Font.Normal"
 
 local ap=E("Folder","Buttons",an,{
 Childs={
+E("Frame","SearchBar",{
+Size=UDim2.new(0,155,0,20),
+Position=UDim2.new(1,-62,0.5,0),
+AnchorPoint=Vector2.new(1,0.5),
+BackgroundTransparency=0.25,
+Elements={
+Corner=UDim.new(0,5),
+Stroke={
+Transparency=0.35,
+ThemeTag={
+Color="Colors.Stroke"
+}
+}
+},
+ThemeTag={
+BackgroundColor3="Colors.Buttons.Default"
+},
+Childs={
+E("ImageLabel","SearchIcon",{
+Size=UDim2.fromOffset(12,12),
+Position=UDim2.new(0,7,0.5,0),
+AnchorPoint=Vector2.new(0,0.5),
+BackgroundTransparency=1,
+ImageTransparency=0.2,
+ThemeTag={
+Image="Icons.Search",
+ImageColor3="Colors.Text.Dark"
+}
+}),
+E("TextBox","SearchBox",{
+Size=UDim2.new(1,-26,1,0),
+Position=UDim2.new(0,24,0.5,0),
+AnchorPoint=Vector2.new(0,0.5),
+BackgroundTransparency=1,
+ClearTextOnFocus=false,
+Text="",
+PlaceholderText="Search functions...",
+TextSize=10,
+TextXAlignment=Enum.TextXAlignment.Left,
+ClipsDescendants=true,
+ThemeTag={
+TextColor3="Colors.Text.Default",
+PlaceholderColor3="Colors.Text.Darker",
+Font="Font.Medium"
+}
+})
+}
+}),
 E("ImageButton","Close",{
 Size=UDim2.new(0,18,0,18),
 Position=UDim2.new(1,-10,0.5),
@@ -3937,6 +4001,7 @@ Corner=UDim.new(0.2,0)
 
 local aq=ap.Minimize
 local ar=ap.Close
+local aS=ap.SearchBar.SearchBox
 
 local as=setmetatable(ae,{
 __index=R.Window
@@ -3946,6 +4011,60 @@ local at,au=aa(af,an)
 
 at.Parent=al
 au.Parent=al
+
+local aT=E("TextLabel","ToggleHint",al,{
+Size=UDim2.new(0,at.Size.X.Offset-20,0,14),
+Position=UDim2.new(0,12,1,-8),
+AnchorPoint=Vector2.new(0,1),
+BackgroundTransparency=1,
+Text="LeftControl to toggle",
+TextSize=9,
+TextTransparency=0.35,
+TextXAlignment=Enum.TextXAlignment.Left,
+TextTruncate=Enum.TextTruncate.AtEnd,
+ThemeTag={
+TextColor3="Colors.Text.Darker",
+Font="Font.Medium"
+}
+})
+
+local function aU()
+local query=string.lower(aS.Text)
+for _,container in au:GetChildren()do
+if container:IsA("ScrollingFrame")then
+for _,item in container:GetChildren()do
+if item:IsA("GuiObject")then
+if query==""then
+local orig=item:GetAttribute("__SearchOrigVisible")
+if orig~=nil then
+item.Visible=orig
+item:SetAttribute("__SearchOrigVisible",nil)
+end
+else
+if item:GetAttribute("__SearchOrigVisible")==nil then
+item:SetAttribute("__SearchOrigVisible",item.Visible)
+end
+local matched=false
+for _,desc in item:GetDescendants()do
+if desc:IsA("TextLabel")and string.find(string.lower(desc.Text),query,1,true)then
+matched=true
+break
+end
+end
+item.Visible=matched
+end
+end
+end
+end
+end
+end
+
+u(aS:GetPropertyChangedSignal"Text",aU)
+u(au.ChildAdded,function()
+if aS.Text~=""then
+task.defer(aU)
+end
+end)
 
 local av=table.freeze{
 ContainerHolder=au,
@@ -4011,6 +4130,7 @@ ay(ax)
 local az=ax.Position
 at.Size=UDim2.new(0,az.X.Offset,1,-an.Size.Y.Offset)
 au.Size=UDim2.new(1,-at.Size.X.Offset,1,-an.Size.Y.Offset)
+aT.Size=UDim2.new(0,az.X.Offset-20,0,14)
 af.TabSize=az.X.Offset
 end)
 
@@ -4047,7 +4167,7 @@ as.SUBTITLE_LABEL=ao.SubTitle
 as.TITLE_LABEL=ao
 
 local aB=as:StartWindow{
-Resizers={aw,ax},
+Resizers={aw,ax,aT},
 MinimizeButton=aq,
 Dropdowns=am,
 MainFrame=ak,
