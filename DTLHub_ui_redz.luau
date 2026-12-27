@@ -62,14 +62,14 @@ local r={
 Darker={
 Colors={
 Background=ColorSequence.new{
-ColorSequenceKeypoint.new(0.00,Color3.fromRGB(25,28,35)),
-ColorSequenceKeypoint.new(0.50,Color3.fromRGB(30,33,42)),
-ColorSequenceKeypoint.new(1.00,Color3.fromRGB(25,28,35))
+ColorSequenceKeypoint.new(0.00,Color3.fromRGB(27,30,36)),
+ColorSequenceKeypoint.new(0.50,Color3.fromRGB(27,30,36)),
+ColorSequenceKeypoint.new(1.00,Color3.fromRGB(27,30,36))
 },
-Primary=Color3.fromRGB(75,135,255),
-OnPrimary=Color3.fromRGB(55,105,210),
+Primary=Color3.fromRGB(96,178,238),
+OnPrimary=Color3.fromRGB(70,145,210),
 ScrollBar=Color3.fromRGB(65,115,220),
-Stroke=Color3.fromRGB(55,60,74),
+Stroke=Color3.fromRGB(88,98,114),
 
 Error=Color3.fromRGB(255,102,102),
 Icons=Color3.fromRGB(225,230,240),
@@ -81,17 +81,17 @@ Dialog={
 Background=Color3.fromRGB(28,31,39)
 },
 Buttons={
-Holding=Color3.fromRGB(42,46,58),
-Default=Color3.fromRGB(34,38,48)
+Holding=Color3.fromRGB(58,65,77),
+Default=Color3.fromRGB(48,54,64)
 },
 Border={
-Holding=Color3.fromRGB(75,84,102),
-Default=Color3.fromRGB(52,58,72)
+Holding=Color3.fromRGB(108,120,140),
+Default=Color3.fromRGB(88,98,114)
 },
 Text={
-Default=Color3.fromRGB(255,255,255),
-Dark=Color3.fromRGB(200,200,200),
-Darker=Color3.fromRGB(175,175,175),
+Default=Color3.fromRGB(248,249,252),
+Dark=Color3.fromRGB(205,210,222),
+Darker=Color3.fromRGB(165,172,188),
 },
 Slider={
 SliderBar=Color3.fromRGB(1,76,105),
@@ -114,13 +114,13 @@ Close="rbxassetid://10709790948"
 }
 },
 Font={
-Normal=Enum.Font.BuilderSans,
-Medium=Enum.Font.BuilderSansMedium,
-Bold=Enum.Font.BuilderSansBold,
-ExtraBold=Enum.Font.BuilderSansExtraBold,
+Normal=Enum.Font.Gotham,
+Medium=Enum.Font.GothamMedium,
+Bold=Enum.Font.GothamBold,
+ExtraBold=Enum.Font.GothamBold,
 SliderValue=Enum.Font.FredokaOne
 },
-BackgroundTransparency=0.03
+BackgroundTransparency=0.10
 }
 }
 
@@ -136,8 +136,8 @@ GitHubOwner="tlredz"
 },
 Default={
 Theme="Darker",
-UISize=UDim2.fromOffset(550,380),
-TabSize=160
+UISize=UDim2.fromOffset(629,359),
+TabSize=162
 },
 
 Themes=r,
@@ -884,11 +884,11 @@ end local al=function(
 
 al, am, an)
 local ao=E("TextButton","Button",an,{
-Size=UDim2.new(1,0,0,28),
+Size=UDim2.new(1,0,0,32),
 AutoButtonColor=false,
 Text="",
 Elements={
-Corner=UDim.new(0,6)
+Corner=UDim.new(0,7)
 },
 ThemeTag={
 BackgroundColor3="Colors.Buttons.Default"
@@ -896,14 +896,14 @@ BackgroundColor3="Colors.Buttons.Default"
 Childs={
 E("TextLabel","Title",{
 BackgroundTransparency=1,
-Font=Enum.Font.GothamMedium,
 Text=am.Title,
-TextSize=11,
+TextSize=13,
 TextXAlignment=Enum.TextXAlignment.Left,
 TextTransparency=(FirstTab and 0.3)or 0,
 TextTruncate=Enum.TextTruncate.AtEnd,
 ThemeTag={
-TextColor3="Colors.Text.Default"
+Font="Font.Normal",
+TextColor3="Colors.Text.Dark"
 }
 })
 }
@@ -912,13 +912,13 @@ TextColor3="Colors.Text.Default"
 local ap=E("Frame",ao,{
 Position=UDim2.new(0,1,0.5,0),
 AnchorPoint=Vector2.new(0,0.5),
-Size=UDim2.fromOffset(4,4),
+Size=UDim2.fromOffset(3,4),
 BackgroundTransparency=1,
 ThemeTag={
 BackgroundColor3="Colors.Primary"
 },
 Elements={
-Corner=UDim.new(0.5,0)
+Corner=UDim.new(0,2)
 }
 })
 
@@ -1018,9 +1018,18 @@ AutomaticSize=Enum.AutomaticSize.Y,
 Size=UDim2.new(1,0,0,25),
 AutoButtonColor=false,
 Text="",
+BackgroundTransparency=0.35,
 ThemeTag=au,
 Elements={
-Corner=UDim.new(0,6)
+Corner=UDim.new(0,8),
+Stroke={
+Transparency=0.65,
+Thickness=1,
+ThemeTag={
+OBJECTS=ar,
+Color="Colors.Stroke"
+}
+}
 },
 Childs={
 E("Frame","Holder",{
@@ -2942,12 +2951,12 @@ local aH=0.45
 
 local aI={
 J(aE,"BackgroundTransparency",0,aH),
-J(aE,"Size",UDim2.fromOffset(4,13),aH)
+J(aE,"Size",UDim2.fromOffset(3,14),aH)
 }
 
 local aJ={
 J(aE,"BackgroundTransparency",1,aH),
-J(aE,"Size",UDim2.fromOffset(4,4),aH)
+J(aE,"Size",UDim2.fromOffset(3,4),aH)
 }
 
 local aK=C:new()
@@ -3844,7 +3853,14 @@ ThemeTag={
 BackgroundTransparency="BackgroundTransparency"
 },
 Elements={
-Corner=UDim.new(0,8),
+Corner=UDim.new(0,12),
+Stroke={
+Transparency=0.15,
+Thickness=1,
+ThemeTag={
+Color="Colors.Stroke"
+}
+},
 Gradient={
 Rotation=45,
 ThemeTag={
@@ -3869,8 +3885,18 @@ local al=E("Folder","Components",ak)
 local am=E("Folder","Dropdowns",I)
 
 local an=E("Frame","TopBar",al,{
-Size=UDim2.new(1,0,0,32),
+Size=UDim2.new(1,0,0,46),
 BackgroundTransparency=1
+})
+
+local aDivider=E("Frame","Divider",al,{
+Size=UDim2.new(1,0,0,1),
+Position=UDim2.new(0,0,0,46),
+BorderSizePixel=0,
+BackgroundTransparency=0.35,
+ThemeTag={
+BackgroundColor3="Colors.Stroke"
+}
 })
 
 local ao=E("TextLabel","Title",an,{
@@ -3879,7 +3905,7 @@ AutomaticSize=Enum.AutomaticSize.XY,
 Position=UDim2.new(0,15,0.5,0),
 AnchorPoint=Vector2.new(0,0.5),
 Text=ae.Title,
-TextSize=12,
+TextSize=15,
 BackgroundTransparency=1,
 ThemeTag={
 TextColor3="Colors.Text.Default",
@@ -3887,19 +3913,19 @@ Font="Font.Bold"
 },
 Childs={
 E("TextLabel","SubTitle",{
-Size=UDim2.fromOffset(0,15),
+Size=UDim2.fromOffset(0,18),
 AutomaticSize=Enum.AutomaticSize.X,
 AnchorPoint=Vector2.new(0,0.5),
 Position=UDim2.new(1,6,0.5,0),
 Text=ae.SubTitle,
-BackgroundTransparency=0.35,
+BackgroundTransparency=0.20,
 TextXAlignment=Enum.TextXAlignment.Center,
 TextYAlignment=Enum.TextYAlignment.Center,
-TextSize=9,
+TextSize=10,
 Elements={
-Corner=UDim.new(0,4),
+Corner=UDim.new(0,5),
 Stroke={
-Transparency=0.35,
+Transparency=0.40,
 ThemeTag={
 Color="Colors.Stroke"
 }
@@ -3914,7 +3940,7 @@ PaddingBottom=UDim.new(0,0)
 ThemeTag={
 BackgroundColor3="Colors.Buttons.Default",
 TextColor3="Colors.Text.Dark",
-Font="Font.Medium"
+Font="Font.Normal"
 }
 })
 }
@@ -3923,12 +3949,12 @@ Font="Font.Medium"
 local ap=E("Folder","Buttons",an,{
 Childs={
 E("Frame","SearchBar",{
-Size=UDim2.new(0,155,0,20),
-Position=UDim2.new(1,-62,0.5,0),
-AnchorPoint=Vector2.new(1,0.5),
-BackgroundTransparency=0.25,
+Size=UDim2.new(0,140,0,26),
+Position=UDim2.new(1,-190,0.5,-13),
+AnchorPoint=Vector2.new(0,0),
+BackgroundTransparency=0,
 Elements={
-Corner=UDim.new(0,5),
+Corner=UDim.new(0,6),
 Stroke={
 Transparency=0.35,
 ThemeTag={
@@ -3959,41 +3985,43 @@ BackgroundTransparency=1,
 ClearTextOnFocus=false,
 Text="",
 PlaceholderText="Search functions...",
-TextSize=10,
+TextSize=12,
 TextXAlignment=Enum.TextXAlignment.Left,
 ClipsDescendants=true,
 ThemeTag={
 TextColor3="Colors.Text.Default",
 PlaceholderColor3="Colors.Text.Darker",
-Font="Font.Medium"
+Font="Font.Normal"
 }
 })
 }
 }),
 E("ImageButton","Close",{
-Size=UDim2.new(0,18,0,18),
+Size=UDim2.new(0,28,0,28),
 Position=UDim2.new(1,-10,0.5),
 AnchorPoint=Vector2.new(1,0.5),
-BackgroundTransparency=1,
-BackgroundColor3=Color3.fromRGB(255,35,35),
+BackgroundTransparency=0.65,
 AutoButtonColor=false,
 ThemeTag={
+BackgroundColor3="Colors.Buttons.Default",
 Image="Icons.Close"
 },
 Elements={
-Corner=UDim.new(0.2,0)
+Corner=UDim.new(0,7)
 }
 }),
 E("ImageButton","Minimize",{
-Size=UDim2.new(0,18,0,18),
-Position=UDim2.new(1,-35,0.5),
+Size=UDim2.new(0,28,0,28),
+Position=UDim2.new(1,-42,0.5),
 AnchorPoint=Vector2.new(1,0.5),
-BackgroundTransparency=1,
-BackgroundColor3=Color3.new(1,1,1),
+BackgroundTransparency=0.65,
 Image="rbxassetid://10734896206",
 AutoButtonColor=false,
+ThemeTag={
+BackgroundColor3="Colors.Buttons.Default"
+},
 Elements={
-Corner=UDim.new(0.2,0)
+Corner=UDim.new(0,7)
 }
 })
 }
@@ -4156,11 +4184,11 @@ Title="No"
 }
 }
 
-u(aq.MouseEnter,function()aq.BackgroundTransparency=0.65 end)
-u(aq.MouseLeave,function()aq.BackgroundTransparency=1.00 end)
+u(aq.MouseEnter,function()aq.BackgroundTransparency=0.35 end)
+u(aq.MouseLeave,function()aq.BackgroundTransparency=0.65 end)
 
-u(ar.MouseEnter,function()ar.BackgroundTransparency=0.65 end)
-u(ar.MouseLeave,function()ar.BackgroundTransparency=1.00 end)
+u(ar.MouseEnter,function()ar.BackgroundTransparency=0.35 end)
+u(ar.MouseLeave,function()ar.BackgroundTransparency=0.65 end)
 
 as.SetUIScale=self.SetUIScale
 as.SUBTITLE_LABEL=ao.SubTitle
