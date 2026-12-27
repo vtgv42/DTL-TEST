@@ -67,8 +67,8 @@ ColorSequenceKeypoint.new(0.50,Color3.fromRGB(27,30,36)),
 ColorSequenceKeypoint.new(1.00,Color3.fromRGB(27,30,36))
 },
 Primary=Color3.fromRGB(96,178,238),
-OnPrimary=Color3.fromRGB(70,145,210),
-ScrollBar=Color3.fromRGB(65,115,220),
+OnPrimary=Color3.fromRGB(248,249,252),
+ScrollBar=Color3.fromRGB(96,178,238),
 Stroke=Color3.fromRGB(88,98,114),
 
 Error=Color3.fromRGB(255,102,102),
@@ -103,8 +103,8 @@ Holder=Color3.fromRGB(30,30,30),
 },
 Icons={
 Error="rbxassetid://10709752996",
-Button="rbxassetid://10709791437",
-Close="rbxassetid://10747384394",
+Button="rbxassetid://126507964682213",
+Close="rbxassetid://73070135088117",
 TextBox="rbxassetid://15637081879",
 Search="rbxassetid://10734943674",
 Keybind="rbxassetid://10734982144",
@@ -981,7 +981,7 @@ Size=UDim2.new(1,-20),
 Position=UDim2.fromScale(0,0.5),
 AnchorPoint=Vector2.new(0,0.5),
 BackgroundTransparency=1,
-TextSize=11,
+TextSize=13,
 ThemeTag={
 OBJECTS=C,
 TextColor3="Colors.Text.Default",
@@ -999,7 +999,7 @@ Size=UDim2.new(1,-20),
 Position=UDim2.new(0,12,0,15),
 BackgroundTransparency=1,
 TextWrapped=true,
-TextSize=8,
+TextSize=11,
 RichText=true,
 ThemeTag={
 OBJECTS=ar,
@@ -1639,11 +1639,11 @@ TextTruncate=Enum.TextTruncate.AtEnd,
 Size=UDim2.new(1,-25,1,0),
 Position=UDim2.new(0,5),
 BackgroundTransparency=1,
-TextSize=17,
-Text=av,
+TextSize=12,
+Text=string.upper(av),
 ThemeTag={
 OBJECTS=aw,
-TextColor3="Colors.Text.Default",
+TextColor3="Colors.Text.Dark",
 Font="Font.Bold"
 }
 })
@@ -1679,15 +1679,12 @@ local aB=V[self]
 local aC,aD,aE=am(self,aw,ax,UDim2.new(1,-38,0,0))
 
 local aF=E("Frame",aC,{
-Size=UDim2.new(0,35,0,18),
-Position=UDim2.new(1,-10,0.5),
+Size=UDim2.new(0,36,0,20),
+Position=UDim2.new(1,-12,0.5),
 AnchorPoint=Vector2.new(1,0.5),
+BackgroundColor3=Color3.fromRGB(69,77,91),
 Elements={
 Corner=UDim.new(0.5,0)
-},
-ThemeTag={
-OBJECTS=aB,
-BackgroundColor3="Colors.Stroke"
 }
 })
 
@@ -1704,7 +1701,7 @@ BackgroundColor3="Colors.OnPrimary"
 }
 
 local aI=E("Frame",aG,{
-Size=UDim2.new(0,12,0,12),
+Size=UDim2.new(0,14,0,14),
 Position=UDim2.new(0,0,0.5),
 AnchorPoint=Vector2.new(0,0.5),
 Elements={
@@ -1741,22 +1738,24 @@ G(aA,aO)
 
 local aP=UDim2.new(aO and 1 or 0,0,0.5,0)
 local aQ=Vector2.new(aO and 1 or 0,0.5)
-local aR=aO and"Colors.Primary"or"Colors.OnPrimary"
-local aS=w(s.CurrentTheme,aR)
+local aS=Color3.fromRGB(248,249,252)
+local trackCol=aO and Color3.fromRGB(96,178,238)or Color3.fromRGB(69,77,91)
 
-aH.BackgroundColor3=aR
+aH.BackgroundColor3="Colors.OnPrimary"
 
 if self.Selected and(tick()-aJ)>=aK then
 aM{
 J(aI,"Position",aP,0.25),
 J(aI,"AnchorPoint",aQ,0.25),
-J(aI,"BackgroundColor3",aS,0.25)
+J(aI,"BackgroundColor3",aS,0.25),
+J(aF,"BackgroundColor3",trackCol,0.25)
 }
 else
 aN()
 aI.Position=aP
 aI.AnchorPoint=aQ
 aI.BackgroundColor3=aS
+aF.BackgroundColor3=trackCol
 end
 
 aJ=tick()end
